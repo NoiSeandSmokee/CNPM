@@ -1,0 +1,1996 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ôn tập trắc nghiệm CNPM</title>
+  <style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #667085;
+  --border: #d9e2ef;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --ok: #15803d;
+  --bad: #b91c1c;
+  --warn: #a16207;
+  --shadow: 0 18px 50px rgba(15, 23, 42, 0.09);
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at top left, #dbeafe 0, transparent 32rem), var(--bg);
+  color: var(--text);
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--primary);
+  color: white;
+  transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+button.danger {
+  background: #dc2626;
+}
+
+button.danger:hover {
+  background: #b91c1c;
+}
+
+.app {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 34px 0;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 26px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff, #eff6ff);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 50px);
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.score-card {
+  min-width: 130px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--card);
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.score-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.score-card strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 30px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 22px;
+}
+
+.sidebar,
+.quiz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 24px;
+}
+
+.sidebar {
+  padding: 18px;
+  height: fit-content;
+  position: sticky;
+  top: 18px;
+}
+
+.side-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.side-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+#progressText {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.progress {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 14px 0 16px;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 0.2s ease;
+}
+
+.question-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.question-grid button {
+  padding: 9px 0;
+  border-radius: 10px;
+  color: var(--text);
+  background: #eef2ff;
+  border: 1px solid transparent;
+}
+
+.question-grid button.current {
+  border-color: var(--primary);
+  background: #dbeafe;
+}
+
+.question-grid button.correct {
+  background: #dcfce7;
+  color: var(--ok);
+}
+
+.question-grid button.wrong {
+  background: #fee2e2;
+  color: var(--bad);
+}
+
+.quiz-card {
+  padding: clamp(18px, 4vw, 34px);
+}
+
+.quiz-top,
+.nav-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 99px;
+  padding: 8px 12px;
+  background: #eef2ff;
+  color: var(--primary-dark);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.pill.neutral {
+  background: #f1f5f9;
+  color: var(--muted);
+}
+
+.pill.correct {
+  background: #dcfce7;
+  color: var(--ok);
+}
+
+.pill.wrong {
+  background: #fee2e2;
+  color: var(--bad);
+}
+
+.question {
+  margin: 28px 0 22px;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.35;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  border: 2px solid var(--border);
+  background: white;
+  color: var(--text);
+  border-radius: 16px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.option:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.option .letter {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: var(--primary-dark);
+  font-weight: 900;
+}
+
+.option.correct {
+  border-color: var(--ok);
+  background: #f0fdf4;
+  color: var(--ok);
+}
+
+.option.wrong {
+  border-color: var(--bad);
+  background: #fef2f2;
+  color: var(--bad);
+}
+
+.option.dim {
+  opacity: 0.65;
+}
+
+.feedback {
+  min-height: 32px;
+  margin: 18px 0 24px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.feedback.correct {
+  color: var(--ok);
+}
+
+.feedback.wrong {
+  color: var(--bad);
+}
+
+.feedback.neutral {
+  color: var(--warn);
+}
+
+
+.explanation {
+  margin: 0 0 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #f8fafc;
+  line-height: 1.55;
+}
+
+.explanation.hidden {
+  display: none;
+}
+
+.explanation h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.explain-block {
+  padding: 12px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid var(--border);
+}
+
+.explain-block + .explain-block {
+  margin-top: 10px;
+}
+
+.explain-block strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.explain-block p {
+  margin: 0;
+}
+
+.correct-explain {
+  border-left: 5px solid var(--ok);
+}
+
+.wrong-explain {
+  border-left: 5px solid var(--bad);
+}
+
+.selected-wrong-explain {
+  background: #fff7ed;
+}
+
+.wrong-title {
+  margin-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .quiz-top,
+  .nav-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .question-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .app {
+    width: min(100% - 20px, 1180px);
+    padding: 18px 0;
+  }
+
+  .hero,
+  .sidebar,
+  .quiz-card {
+    border-radius: 18px;
+  }
+
+  .question-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .option {
+    grid-template-columns: 38px 1fr;
+    padding: 12px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Công nghệ phần mềm</p>
+        <h1>Ôn tập trắc nghiệm</h1>
+        <p class="subtitle">Chọn đáp án để kiểm tra đúng/sai và xem giải thích riêng cho từng lựa chọn. Tiến độ được lưu trên trình duyệt.</p>
+      </div>
+      <div class="score-card" aria-live="polite">
+        <span>Điểm</span>
+        <strong id="scoreText">0/0</strong>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <button id="shuffleBtn" type="button">Trộn câu & đáp án</button>
+      <button id="wrongOnlyBtn" type="button">Ôn câu sai</button>
+      <button id="showAnswerBtn" type="button">Xem đáp án</button>
+      <button id="resetBtn" type="button" class="danger">Làm lại</button>
+    </section>
+
+    <section class="layout">
+      <aside class="sidebar" aria-label="Danh sách câu hỏi">
+        <div class="side-head">
+          <h2>Danh sách câu</h2>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <div id="questionGrid" class="question-grid"></div>
+      </aside>
+
+      <section class="quiz-card" aria-live="polite">
+        <div class="quiz-top">
+          <span id="counter" class="pill">Câu 1/1</span>
+          <span id="statusPill" class="pill neutral">Chưa trả lời</span>
+        </div>
+
+        <h2 id="questionText" class="question"></h2>
+        <div id="options" class="options"></div>
+        <p id="feedback" class="feedback"></p>
+        <div id="explanation" class="explanation hidden"></div>
+
+        <div class="nav-actions">
+          <button id="prevBtn" type="button">← Câu trước</button>
+          <button id="nextBtn" type="button">Câu tiếp →</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script>
+const questions = [
+  {
+    "id": 1,
+    "question": "Thiết kế phần mềm là gì?",
+    "options": [
+      "Quá trình viết mã nguồn",
+      "Quá trình xác định các thành phần phần mêm và mối liên kết giữa chúng dựa trên yêu cầu của khách hàng",
+      "Quá trình kiểm thử phần mềm",
+      "Quá trình bảo trì phần mềm"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Thiết kế phần mềm là bước xác định các thành phần của hệ thống và cách chúng liên kết để đáp ứng yêu cầu khách hàng.",
+      "wrong": "Các lựa chọn còn lại thuộc các giai đoạn khác: viết mã là hiện thực, kiểm thử là tìm lỗi, bảo trì là sửa đổi sau khi phần mềm đã dùng.",
+      "wrongOptions": [
+        "Viết mã nguồn là giai đoạn hiện thực, diễn ra sau khi đã có thiết kế.",
+        "",
+        "Kiểm thử phần mềm nhằm phát hiện lỗi, không phải xác định cấu trúc thành phần.",
+        "Bảo trì là sửa đổi/nâng cấp sau khi phần mềm đã được đưa vào sử dụng."
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "question": "Hiện thực phần mềm là gì?",
+    "options": [
+      "Quá trình kiểm thử phần mềm",
+      "Quá trình hiện thực hóa thiết kế thành chương trình",
+      "Quá trình viết tài liệu hướng dẫn",
+      "Quá trình bảo trì phần mềm"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Hiện thực phần mềm là chuyển bản thiết kế thành chương trình chạy được bằng mã nguồn.",
+      "wrong": "Kiểm thử, viết tài liệu và bảo trì là các hoạt động khác, không phải quá trình biến thiết kế thành chương trình.",
+      "wrongOptions": [
+        "Kiểm thử dùng để kiểm tra lỗi và xác nhận chất lượng, không phải biến thiết kế thành chương trình.",
+        "",
+        "Viết tài liệu hướng dẫn chỉ tạo tài liệu sử dụng, không tạo ra chương trình chạy được.",
+        "Bảo trì xảy ra sau khi phần mềm đã phát hành, không phải giai đoạn hiện thực ban đầu."
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "question": "Thiết kế và hiện thực phần mềm là hai hoạt động như thế nào?",
+    "options": [
+      "Tách biệt hoàn toàn",
+      "Đan xen lẫn nhau",
+      "Hoàn toàn độc lập",
+      "Không liên quan đến nhau"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Trong thực tế, thiết kế và hiện thực thường đan xen vì khi lập trình có thể phải điều chỉnh lại thiết kế.",
+      "wrong": "Nói hai hoạt động này tách biệt, độc lập hoặc không liên quan là sai vì mã nguồn chịu ảnh hưởng trực tiếp từ thiết kế.",
+      "wrongOptions": [
+        "Trong thực tế hai hoạt động không tách biệt tuyệt đối vì khi code thường phải điều chỉnh thiết kế.",
+        "",
+        "Thiết kế và hiện thực không hoàn toàn độc lập vì mã nguồn được xây dựng dựa trên thiết kế.",
+        "Hai hoạt động có liên quan trực tiếp: thiết kế định hướng cho việc hiện thực."
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "question": "Thiết kế hướng đối tượng sử dụng gì để biểu diễn",
+    "options": [
+      "UML",
+      "SQL",
+      "HTML",
+      "XML"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "UML là ngôn ngữ mô hình hóa thường dùng để biểu diễn thiết kế hướng đối tượng như lớp, đối tượng và quan hệ.",
+      "wrong": "SQL dùng cho cơ sở dữ liệu, HTML dùng tạo cấu trúc trang web, XML dùng biểu diễn dữ liệu; chúng không phải công cụ chính để mô hình hóa hướng đối tượng.",
+      "wrongOptions": [
+        "",
+        "SQL là ngôn ngữ truy vấn cơ sở dữ liệu, không phải ngôn ngữ mô hình hóa thiết kế hướng đối tượng.",
+        "HTML dùng tạo cấu trúc trang web, không dùng chính để biểu diễn mô hình hướng đối tượng.",
+        "XML dùng mô tả/trao đổi dữ liệu, không phải chuẩn biểu diễn thiết kế hướng đối tượng."
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "question": "Thiết kế mẫu là gì?",
+    "options": [
+      "Một phương pháp lập trình",
+      "Một phương pháp thiết kế giao diện người dùng",
+      "Một phương pháp để giải quyết các vấn đề thiết kế thường gặp",
+      "Một phương pháp kiểm thử phần mềm"
+    ],
+    "answer": 2,
+    "explanation": {
+      "correct": "Thiết kế mẫu là giải pháp thiết kế đã được đúc kết để xử lý các vấn đề thiết kế lặp lại thường gặp.",
+      "wrong": "Nó không phải chỉ là phương pháp lập trình, thiết kế giao diện hay kiểm thử vì phạm vi chính là tái sử dụng giải pháp thiết kế.",
+      "wrongOptions": [
+        "Thiết kế mẫu không chỉ là cách lập trình mà là giải pháp thiết kế có thể tái sử dụng.",
+        "Thiết kế mẫu không giới hạn trong giao diện người dùng.",
+        "",
+        "Thiết kế mẫu không phải phương pháp kiểm thử; nó thuộc hoạt động thiết kế."
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "question": "Phát triển mã nguồn mở liên quan đến gì?",
+    "options": [
+      "Sử dụng phần mềm đóng gói",
+      "Sử dụng và phát triển các thành phần mã nguồn mở",
+      "Thiết kế giao diện người dùng",
+      "Quản lý dự án phần mềm"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Phát triển mã nguồn mở liên quan đến việc dùng, chỉnh sửa và phát triển các thành phần có mã nguồn được công khai.",
+      "wrong": "Phần mềm đóng gói, thiết kế UI và quản lý dự án có thể liên quan đến phát triển phần mềm nhưng không nêu đúng bản chất của mã nguồn mở.",
+      "wrongOptions": [
+        "Phần mềm đóng gói thường là phần mềm đã biên dịch/phân phối sẵn, không thể hiện bản chất mã nguồn mở.",
+        "",
+        "Thiết kế giao diện chỉ là một phần của phát triển phần mềm, không phải nội dung chính của mã nguồn mở.",
+        "Quản lý dự án là hoạt động điều phối, không mô tả việc dùng và phát triển mã nguồn mở."
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "question": "Một trong những nguyên tắc chính trong thiết kế giao diện người dùng là gì?",
+    "options": [
+      "Tối ưu hóa cho các thiết bị di động",
+      "Tính đến nhu cầu, kinh nghiệm và khả năng của người dùng hệ thống",
+      "Tăng tốc độ phát triển phần mềm",
+      "Giảm chi phí phát triển"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Thiết kế giao diện tốt phải dựa trên nhu cầu, kinh nghiệm và khả năng của người dùng để họ sử dụng hệ thống hiệu quả.",
+      "wrong": "Tối ưu di động, tốc độ phát triển hay chi phí có thể quan trọng nhưng không phải nguyên tắc chính được hỏi về thiết kế giao diện người dùng.",
+      "wrongOptions": [
+        "Tối ưu cho di động là một yêu cầu thiết kế cụ thể, không phải nguyên tắc bao quát nhất.",
+        "",
+        "Tăng tốc độ phát triển là mục tiêu của nhóm phát triển, không trực tiếp nói về người dùng.",
+        "Giảm chi phí là mục tiêu quản lý dự án, không phải nguyên tắc chính của UI."
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "question": "Thiết kế UI cần nhận thức được điều gì?",
+    "options": [
+      "Các hạn chế về tài chính của dự án",
+      "Các hạn chế về vật lý và tinh thần của người dùng",
+      "Các công nghệ mới nhất",
+      "Các yêu cầu chức năng của hệ thống"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "UI cần xét các giới hạn thể chất và tinh thần của người dùng để giao diện dễ hiểu, dễ thao tác và giảm lỗi.",
+      "wrong": "Tài chính, công nghệ mới hay yêu cầu chức năng không trực tiếp nói về khả năng và giới hạn của người dùng khi tương tác với UI.",
+      "wrongOptions": [
+        "Hạn chế tài chính ảnh hưởng dự án nhưng không phản ánh trực tiếp khả năng tương tác của người dùng.",
+        "",
+        "Công nghệ mới không đảm bảo giao diện phù hợp với khả năng vật lý và tinh thần của người dùng.",
+        "Yêu cầu chức năng cho biết hệ thống làm gì, còn câu hỏi nhấn mạnh giới hạn của người dùng khi sử dụng UI."
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "question": "Các mô hình thiết kế hệ thống có vai trò gì trong dự án lớn?",
+    "options": [
+      "Giảm thời gian phát triển",
+      "Là cơ chế giao tiếp quan trọng giữa các nhóm thiết kế khác nhau",
+      "Tăng chi phí dự án",
+      "Giảm số lượng lỗi phần mềm"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Trong dự án lớn, mô hình thiết kế giúp các nhóm khác nhau hiểu chung về cấu trúc và trao đổi thiết kế hiệu quả.",
+      "wrong": "Giảm thời gian, giảm lỗi hoặc tăng chi phí không mô tả đúng vai trò giao tiếp chính của mô hình thiết kế hệ thống.",
+      "wrongOptions": [
+        "Mô hình có thể hỗ trợ phát triển nhanh hơn, nhưng vai trò chính trong dự án lớn là giao tiếp giữa các nhóm.",
+        "",
+        "Tăng chi phí không phải vai trò hay mục tiêu của mô hình thiết kế.",
+        "Mô hình có thể giúp giảm lỗi gián tiếp, nhưng câu hỏi hỏi vai trò giao tiếp trong dự án lớn."
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "question": "Thiết kế thuật toán là gì?",
+    "options": [
+      "Quá trình thiết kế giao diện người dùng",
+      "Quá trình thiết kế các thuật toán để giải quyết các vấn đề cụ thể",
+      "Quá trình viết mã nguồn",
+      "Quá trình kiểm thử phần mềm"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Thiết kế thuật toán là xác định thuật toán để giải quyết một vấn đề cụ thể trong phần mềm.",
+      "wrong": "Thiết kế UI, viết mã và kiểm thử là các hoạt động khác; chúng không tập trung vào việc xây dựng bước giải thuật.",
+      "wrongOptions": [
+        "Thiết kế giao diện tập trung vào cách người dùng tương tác, không phải xây dựng thuật toán xử lý.",
+        "",
+        "Viết mã nguồn là hiện thực thuật toán, không phải bước thiết kế thuật toán.",
+        "Kiểm thử là kiểm tra chương trình, không phải thiết kế cách giải quyết vấn đề."
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "question": "Thiết kế cơ sở dữ liệu liên quan đến điều gì?",
+    "options": [
+      "Thiết kế giao diện người dùng",
+      "Thiết kế cấu trúc và tổ chức của cơ sở dữ liệu",
+      "Thiết kế các thuật toán",
+      "Kiểm thử cơ sở dữ liệu"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Thiết kế cơ sở dữ liệu tập trung vào cấu trúc, tổ chức và cách lưu trữ dữ liệu trong cơ sở dữ liệu.",
+      "wrong": "UI, thuật toán và kiểm thử cơ sở dữ liệu không phải nội dung chính của thiết kế cơ sở dữ liệu.",
+      "wrongOptions": [
+        "Thiết kế giao diện liên quan đến tương tác người dùng, không phải cấu trúc lưu trữ dữ liệu.",
+        "",
+        "Thiết kế thuật toán tập trung vào bước xử lý, không phải tổ chức dữ liệu trong cơ sở dữ liệu.",
+        "Kiểm thử cơ sở dữ liệu là kiểm tra sau thiết kế, không phải hoạt động thiết kế cấu trúc dữ liệu."
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "question": "Trong thiết kế giao diện người dùng, cần thừa nhận điều gì?",
+    "options": [
+      "Người dùng luôn biết cách sử dụng hệ thống",
+      "Ai cũng có thể nhầm lẫn",
+      "Hệ thống không bao giờ gặp lỗi",
+      "Giao diện không cần thân thiện"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Cần thừa nhận ai cũng có thể nhầm lẫn để thiết kế giao diện có phản hồi, phòng lỗi và hỗ trợ khôi phục lỗi.",
+      "wrong": "Các lựa chọn còn lại giả định người dùng hoặc hệ thống luôn đúng, dẫn đến giao diện thiếu an toàn và không thân thiện.",
+      "wrongOptions": [
+        "Không thể giả định người dùng luôn biết cách dùng hệ thống; giao diện phải hỗ trợ cả người mới và người nhầm lẫn.",
+        "",
+        "Hệ thống vẫn có thể gặp lỗi, nên UI cần giúp phát hiện và phục hồi lỗi.",
+        "Giao diện cần thân thiện để giảm nhầm lẫn và nâng trải nghiệm sử dụng."
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "question": "Mục đích chính của thiết kế giao diện người dùng là gì?",
+    "options": [
+      "Tăng tốc độ phát triển phần mềm",
+      "Đáp ứng nhu cầu và trải nghiệm người dùng",
+      "Giảm chi phí phát triển",
+      "Tăng tính bảo mật của hệ thống"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Mục đích chính của UI là đáp ứng nhu cầu và tạo trải nghiệm tốt cho người dùng khi sử dụng hệ thống.",
+      "wrong": "Tốc độ phát triển, chi phí và bảo mật là mục tiêu dự án/phần mềm rộng hơn, không phải mục tiêu chính của thiết kế UI.",
+      "wrongOptions": [
+        "Tăng tốc độ phát triển là lợi ích của quy trình, không phải mục đích chính của thiết kế UI.",
+        "",
+        "Giảm chi phí là mục tiêu quản lý, không trực tiếp phản ánh trải nghiệm người dùng.",
+        "Bảo mật quan trọng nhưng không phải mục tiêu chính của thiết kế giao diện người dùng."
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "question": "Quá trình thiết kế phần mềm bao gồm gì?",
+    "options": [
+      "Viết mã nguồn",
+      "Định nghĩa các thành phần phần mềm và mối liên kết giữa chúng",
+      "Kiểm thử phần mềm",
+      "Bảo trì phần mềm"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Thiết kế phần mềm gồm định nghĩa các thành phần phần mềm và quan hệ giữa chúng trước khi hiện thực.",
+      "wrong": "Viết mã, kiểm thử và bảo trì là các pha khác trong vòng đời phần mềm, không phải nội dung cốt lõi của thiết kế.",
+      "wrongOptions": [
+        "Viết mã là hiện thực phần mềm, diễn ra sau khi thiết kế đã xác định cấu trúc.",
+        "",
+        "Kiểm thử là kiểm tra lỗi và xác nhận chất lượng, không phải nội dung thiết kế.",
+        "Bảo trì là sửa đổi sau phát hành, không phải quá trình định nghĩa thành phần ban đầu."
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "question": "Một ví dụ về biểu đồ hoạt động trong thiết kế phần mềm là gì?",
+    "options": [
+      "Biểu đồ lớp",
+      "Biểu đồ liên kết",
+      "Biểu đồ hoạt động swimming lane",
+      "Biểu đồ thành phần"
+    ],
+    "answer": 2,
+    "explanation": {
+      "correct": "Biểu đồ hoạt động swimming lane là một dạng biểu đồ hoạt động, thể hiện luồng công việc theo từng vai trò hoặc bộ phận.",
+      "wrong": "Biểu đồ lớp, liên kết và thành phần là các loại biểu đồ khác, không phải ví dụ trực tiếp của biểu đồ hoạt động.",
+      "wrongOptions": [
+        "Biểu đồ lớp mô tả lớp và quan hệ tĩnh, không phải ví dụ của biểu đồ hoạt động.",
+        "Biểu đồ liên kết mô tả liên kết/tương tác, không phải dạng biểu đồ hoạt động được hỏi.",
+        "",
+        "Biểu đồ thành phần mô tả các component của hệ thống, không phải luồng hoạt động."
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "question": "Quản lý bản quyền trong thiết kế phần mềm liên quan đến điều gì?",
+    "options": [
+      "Sử dụng các thành phần mã nguồn mở mà không cần kiểm tra",
+      "Duy trì thông tin về các thành phần mã nguồn mở đã tải về và sử dụng",
+      "Thiết kế giao diện người dùng",
+      "Bảo trì phần mềm"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Quản lý bản quyền cần ghi nhận rõ các thành phần mã nguồn mở đã tải về và sử dụng để kiểm soát giấy phép.",
+      "wrong": "Dùng mã nguồn mở mà không kiểm tra là rủi ro pháp lý; UI và bảo trì không nêu đúng nội dung quản lý bản quyền.",
+      "wrongOptions": [
+        "Dùng thành phần mã nguồn mở mà không kiểm tra giấy phép là sai và có thể gây rủi ro bản quyền.",
+        "",
+        "Thiết kế giao diện không phải nội dung quản lý bản quyền phần mềm.",
+        "Bảo trì phần mềm không mô tả việc ghi nhận giấy phép/thành phần mã nguồn mở đã dùng."
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "question": "Một trong những nguyên tắc quan trọng thiết kế phần mềm là gì?",
+    "options": [
+      "Giảm thiểu số lượng mã nguồn",
+      "Đảm bảo phần mềm dễ dàng bào trì và mở rộng",
+      "Tăng số lượng thành phần phần mềm",
+      "Giảm thiểu tài liệu hướng dẫn"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Một nguyên tắc quan trọng là phần mềm phải dễ bảo trì và mở rộng để có thể sửa, nâng cấp sau này.",
+      "wrong": "Giảm mã, tăng thành phần hoặc giảm tài liệu không tự đảm bảo chất lượng thiết kế và có thể gây khó bảo trì.",
+      "wrongOptions": [
+        "Giảm số dòng mã không tự đảm bảo thiết kế tốt; mã quá ít nhưng khó hiểu vẫn khó bảo trì.",
+        "",
+        "Tăng số lượng thành phần có thể làm hệ thống phức tạp hơn nếu không cần thiết.",
+        "Giảm tài liệu hướng dẫn có thể làm việc bảo trì và mở rộng khó hơn."
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "question": "Thiết kế cơ sở dữ liệu bao gồm việc gì?",
+    "options": [
+      "Xác định cấu trúc dữ liệu và cách tổ chức dữ liệu trong cơ sở dữ liệu",
+      "Viết mã nguồn",
+      "Thiết kế giao diện người dùng",
+      "Kiểm thử cơ sở dữ liệu"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Thiết kế cơ sở dữ liệu bao gồm xác định cấu trúc dữ liệu và cách tổ chức dữ liệu trong cơ sở dữ liệu.",
+      "wrong": "Viết mã, thiết kế UI và kiểm thử cơ sở dữ liệu là các hoạt động khác, không phải việc thiết kế cấu trúc dữ liệu.",
+      "wrongOptions": [
+        "",
+        "Viết mã nguồn là hiện thực, không phải thiết kế cấu trúc dữ liệu trong cơ sở dữ liệu.",
+        "Thiết kế giao diện liên quan đến màn hình/tương tác, không phải tổ chức dữ liệu.",
+        "Kiểm thử cơ sở dữ liệu là kiểm tra sau khi đã có thiết kế/cài đặt."
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "question": "Thiết kế thuật toán có vai trò gì trong phần mềm?",
+    "options": [
+      "Định nghĩa các giao diện người dùng",
+      "Giải quyết các vấn đề cụ thể bằng cách xác định các bước xử lý",
+      "Tăng tốc độ phát triển phần mềm",
+      "Bảo trì phần mềm"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Thiết kế thuật toán giúp xác định các bước xử lý để giải quyết vấn đề cụ thể trong phần mềm.",
+      "wrong": "Định nghĩa UI, tăng tốc phát triển hay bảo trì không mô tả đúng vai trò xử lý logic của thuật toán.",
+      "wrongOptions": [
+        "Giao diện người dùng thuộc thiết kế UI, không phải vai trò chính của thuật toán.",
+        "",
+        "Tăng tốc phát triển có thể là hệ quả, nhưng thuật toán chủ yếu xác định cách xử lý vấn đề.",
+        "Bảo trì là hoạt động sau phát hành hoặc trong quá trình sửa đổi, không phải vai trò của thiết kế thuật toán."
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "question": "Mục đích của việc hiện thực phần mềm là gì?",
+    "options": [
+      "Đáp ứng các yêu cầu thiết kế chi tiết",
+      "Thỏa mãn người dùng cuối",
+      "Tăng tính phức tạp của mã nguồn",
+      "Giảm chi phí phát triển"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Hiện thực phần mềm nhằm tạo mã chương trình đáp ứng các yêu cầu thiết kế chi tiết đã được xác định.",
+      "wrong": "Thỏa mãn người dùng là mục tiêu rộng; tăng độ phức tạp và giảm chi phí không phải mục đích trực tiếp của hiện thực.",
+      "wrongOptions": [
+        "",
+        "Thỏa mãn người dùng cuối là mục tiêu tổng quát của sản phẩm, không phải mục đích trực tiếp của hiện thực mã.",
+        "Tăng độ phức tạp của mã là điều nên tránh, không phải mục tiêu hiện thực.",
+        "Giảm chi phí là mục tiêu quản lý, không phải mục đích kỹ thuật trực tiếp khi hiện thực phần mềm."
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "question": "Unit Implementation được hiểu là gì?",
+    "options": [
+      "Lập trình các đơn vị phần mềm nhỏ nhất",
+      "Thiết kế giao diện người dùng",
+      "Tạo lập các tài liệu hướng dẫn sử dụng",
+      "Kiểm tra và bảo trì phần mềm"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Unit Implementation là việc lập trình các đơn vị phần mềm nhỏ nhất như hàm, lớp hoặc module.",
+      "wrong": "Thiết kế UI, viết tài liệu và bảo trì/kiểm tra không phải ý nghĩa của hiện thực đơn vị phần mềm.",
+      "wrongOptions": [
+        "",
+        "Thiết kế giao diện là hoạt động UI, không phải hiện thực đơn vị phần mềm.",
+        "Tài liệu hướng dẫn phục vụ người dùng, không phải lập trình unit.",
+        "Kiểm tra và bảo trì là các hoạt động khác sau hoặc song song với lập trình, không phải định nghĩa Unit Implementation."
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "question": "Một quy tắc vàng trong hiện thực phần mềm là gì?",
+    "options": [
+      "Kiểm tra các yêu cầu và thiết kế lại một lần nữa",
+      "Không cần kiểm tra lại thiết kế sau khi mã hóa",
+      "Tập trung vào việc lập trình nhanh chóng",
+      "Đơn giản hóa tất cả các quy trình"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Trước khi hiện thực, cần kiểm tra lại yêu cầu và thiết kế để tránh mã hóa sai từ đầu.",
+      "wrong": "Bỏ kiểm tra thiết kế, chỉ lập trình nhanh hoặc đơn giản hóa tùy tiện dễ tạo lỗi và lệch yêu cầu.",
+      "wrongOptions": [
+        "",
+        "Không kiểm tra lại thiết kế sau/trước khi mã hóa dễ dẫn đến hiện thực sai yêu cầu.",
+        "Chỉ tập trung lập trình nhanh có thể làm tăng lỗi và giảm chất lượng mã.",
+        "Đơn giản hóa quy trình tùy tiện có thể bỏ sót bước kiểm tra quan trọng."
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "question": "Tại sao cần xác nhận các thiết kế chi tiết trước khi hiện thực?",
+    "options": [
+      "Để đảm bảo các thiết kế đáp ứng yêu cầu của người dùng",
+      "Để giảm chi phí phát triển",
+      "Để tiết kiệm thời gian kiểm thử",
+      "Để tăng tốc độ mã hóa"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Xác nhận thiết kế chi tiết giúp đảm bảo thiết kế thật sự đáp ứng yêu cầu người dùng trước khi tốn công hiện thực.",
+      "wrong": "Giảm chi phí, tiết kiệm kiểm thử hoặc tăng tốc mã hóa chỉ là hệ quả có thể có, không phải lý do chính.",
+      "wrongOptions": [
+        "",
+        "Giảm chi phí có thể là lợi ích gián tiếp, nhưng lý do chính là đảm bảo thiết kế đúng yêu cầu.",
+        "Tiết kiệm thời gian kiểm thử không phải mục tiêu chính của việc xác nhận thiết kế.",
+        "Tăng tốc mã hóa không quan trọng bằng việc tránh hiện thực sai thiết kế/yêu cầu."
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "question": "Mục đích của việc ghi lại lỗi khi sử dụng form là gì?",
+    "options": [
+      "Để theo dõi và sửa chữa lỗi một cách hệ thống",
+      "Để lưu trữ dữ liệu người dùng",
+      "Để tăng tốc độ phát triển phần mềm",
+      "Để phân tích thị trường"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Ghi lại lỗi bằng form giúp theo dõi, phân loại và sửa lỗi có hệ thống.",
+      "wrong": "Lưu dữ liệu người dùng, tăng tốc phát triển hoặc phân tích thị trường không phải mục đích của biểu mẫu ghi lỗi.",
+      "wrongOptions": [
+        "",
+        "Lưu trữ dữ liệu người dùng không phải chức năng của form ghi lỗi.",
+        "Ghi lỗi không nhằm chủ yếu tăng tốc phát triển mà để quản lý lỗi có trật tự.",
+        "Phân tích thị trường không liên quan đến việc ghi nhận lỗi kỹ thuật trong phần mềm."
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "question": "Tiêu chuẩn yêu cầu đối với việc mã hóa bao gồm gì?",
+    "options": [
+      "Tính đúng đắn và rõ ràng",
+      "Tính linh hoạt và tiết kiệm",
+      "Tính đơn giản và nhanh chóng",
+      "Tính bảo mật và khả năng mở rộng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Mã hóa cần đúng đắn và rõ ràng để chương trình chạy đúng, dễ đọc và dễ bảo trì.",
+      "wrong": "Các cặp còn lại không phải tiêu chuẩn cốt lõi được hỏi; đặc biệt mã nhanh hoặc phức tạp không đảm bảo chất lượng.",
+      "wrongOptions": [
+        "",
+        "Linh hoạt và tiết kiệm có thể hữu ích, nhưng câu hỏi hỏi tiêu chuẩn mã hóa cơ bản là đúng đắn và rõ ràng.",
+        "Đơn giản và nhanh chóng không đủ nếu mã sai hoặc khó hiểu.",
+        "Bảo mật và mở rộng quan trọng, nhưng không phải cặp tiêu chuẩn được nêu trong câu hỏi."
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "question": "Ước lượng kích thước và thời gian dựa trên gì?",
+    "options": [
+      "Dữ liệu đã có",
+      "Kinh nghiệm cá nhân",
+      "Yêu cầu khách hàng",
+      "Ngân sách dự án"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Ước lượng kích thước và thời gian nên dựa trên dữ liệu đã có để giảm cảm tính và tăng độ tin cậy.",
+      "wrong": "Kinh nghiệm, yêu cầu hay ngân sách có thể tham khảo nhưng nếu thiếu dữ liệu thì ước lượng dễ chủ quan hoặc lệch thực tế.",
+      "wrongOptions": [
+        "",
+        "Kinh nghiệm cá nhân có thể hỗ trợ, nhưng nếu chỉ dựa vào kinh nghiệm thì ước lượng dễ chủ quan.",
+        "Yêu cầu khách hàng cho biết phạm vi cần làm, nhưng cần dữ liệu để ước lượng đáng tin hơn.",
+        "Ngân sách dự án là ràng buộc tài chính, không phải cơ sở kỹ thuật trực tiếp để ước lượng kích thước/thời gian."
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "question": "Hiện thực mã chương trình bao gồm bước nào sau đây?",
+    "options": [
+      "Lập kế hoạch cấu trúc và thiết kế mã",
+      "Thiết kế giao diện người dùng",
+      "Viết tài liệu hướng dẫn",
+      "Tạo lập báo cáo phân tích"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Hiện thực mã chương trình cần lập kế hoạch cấu trúc và thiết kế mã trước khi viết để mã có tổ chức.",
+      "wrong": "Thiết kế UI, viết hướng dẫn và tạo báo cáo phân tích không phải bước chính của hiện thực mã.",
+      "wrongOptions": [
+        "",
+        "Thiết kế UI chỉ liên quan đến giao diện, không phải bước chính của hiện thực mã chương trình.",
+        "Viết tài liệu hướng dẫn không phải bước lập kế hoạch cấu trúc và thiết kế mã.",
+        "Báo cáo phân tích không trực tiếp tạo cấu trúc mã để hiện thực chương trình."
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "question": "Tại sao cần tự kiểm tra lại thiết kế/cấu trúc trước khi mã hóa?",
+    "options": [
+      "Để đảm bảo tính đúng đắn và hiệu quả của mã nguồn",
+      "Để tăng tốc độ mã hóa",
+      "Để giảm chi phí phát triển",
+      "Để làm hài lòng khách hàng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Tự kiểm tra thiết kế/cấu trúc trước khi mã hóa giúp đảm bảo mã nguồn sau đó đúng và hiệu quả hơn.",
+      "wrong": "Mã hóa nhanh, giảm chi phí hoặc làm hài lòng khách hàng không trực tiếp giải thích mục đích kiểm tra thiết kế trước khi code.",
+      "wrongOptions": [
+        "",
+        "Tăng tốc mã hóa không phải mục tiêu chính; kiểm tra trước nhằm tránh sai sót trong cấu trúc/mã.",
+        "Giảm chi phí có thể là hệ quả, nhưng câu hỏi hỏi lý do kỹ thuật trực tiếp.",
+        "Làm hài lòng khách hàng là mục tiêu rộng, không giải thích việc tự kiểm tra thiết kế/cấu trúc trước khi code."
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "question": "Quy tắc đặt tên trong hiện thực mã chương trình cần tuân thủ những gì?",
+    "options": [
+      "Phù hợp và rõ ràng",
+      "Ngắn gọn và xúc tích",
+      "Phức tạp và chi tiết",
+      "Bất kỳ tên nào cũng được"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Tên trong mã nên phù hợp và rõ ràng để người đọc hiểu đúng vai trò của biến, hàm, lớp.",
+      "wrong": "Tên chỉ ngắn gọn, phức tạp hoặc đặt tùy ý đều có thể làm mã khó hiểu và khó bảo trì.",
+      "wrongOptions": [
+        "",
+        "Ngắn gọn chưa đủ; tên quá ngắn có thể khó hiểu nếu không rõ nghĩa.",
+        "Phức tạp và chi tiết quá mức khiến tên khó đọc và khó bảo trì.",
+        "Đặt tên tùy ý làm mã thiếu nhất quán và khó hiểu."
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "question": "Kiểm tra Class cần xem xét điều gì?",
+    "options": [
+      "Tên Class có thích hợp không",
+      "Class có được trừu tượng không",
+      "Header của Class có mô tả mục đích của hàm hay không",
+      "Tất cả các ý trên"
+    ],
+    "answer": 3,
+    "explanation": {
+      "correct": "Kiểm tra Class cần xét nhiều khía cạnh: tên lớp, mức trừu tượng và header/mô tả mục đích.",
+      "wrong": "Mỗi lựa chọn a, b, c chỉ nêu một phần; vì cần xét toàn diện nên đáp án đúng là tất cả các ý trên.",
+      "wrongOptions": [
+        "Tên Class thích hợp là một tiêu chí cần kiểm tra, nhưng chưa đầy đủ.",
+        "Độ trừu tượng của Class là một tiêu chí cần kiểm tra, nhưng chưa bao quát hết.",
+        "Header/mô tả mục đích là một tiêu chí cần kiểm tra, nhưng chỉ là một phần.",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "question": "Kiểm tra thuộc tính cần xác định điều gì?",
+    "options": [
+      "Thuộc tính có cần thiết không",
+      "Thuộc tính có thể là static không",
+      "Thuộc tính có nên là final không",
+      "Tất cả các ý trên"
+    ],
+    "answer": 3,
+    "explanation": {
+      "correct": "Kiểm tra thuộc tính cần xem xét cả sự cần thiết, khả năng static và khả năng final để thuộc tính được thiết kế hợp lý.",
+      "wrong": "Mỗi lựa chọn riêng lẻ chỉ bao phủ một tiêu chí, trong khi câu hỏi yêu cầu đầy đủ các điều cần xác định.",
+      "wrongOptions": [
+        "Sự cần thiết của thuộc tính là một tiêu chí, nhưng chưa đủ để kiểm tra thuộc tính toàn diện.",
+        "Khả năng static là một tiêu chí, nhưng không phải toàn bộ nội dung cần xác định.",
+        "Khả năng final là một tiêu chí, nhưng vẫn còn các yếu tố khác cần xem xét.",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "question": "Phương pháp kiểm tra phương thức khởi dựng cần xác định điều gì?",
+    "options": [
+      "Phương pháp có cần thiết không",
+      "Phương thức có leverage các constructor hiện có không",
+      "Phương thức có initialize tất cả các thuộc tính không",
+      "Tất cả các ý trên"
+    ],
+    "answer": 3,
+    "explanation": {
+      "correct": "Kiểm tra constructor cần xét sự cần thiết, việc tận dụng constructor có sẵn và việc khởi tạo đầy đủ thuộc tính.",
+      "wrong": "Mỗi lựa chọn a, b, c chỉ là một phần của kiểm tra constructor; câu hỏi yêu cầu toàn bộ nên chọn tất cả.",
+      "wrongOptions": [
+        "Sự cần thiết của constructor là một tiêu chí, nhưng chưa đầy đủ.",
+        "Việc tận dụng constructor hiện có là một tiêu chí, nhưng không bao quát hết.",
+        "Khởi tạo đầy đủ thuộc tính là một tiêu chí, nhưng vẫn chỉ là một phần của kiểm tra constructor.",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 33,
+    "question": "Làm thế nào để lập trình 1000 LoC/ngày?",
+    "options": [
+      "Lập kế hoạch cấu trúc và thiết kế mã chương trình",
+      "Tăng tốc độ đánh máy",
+      "Tập trung vào các yêu cầu của khách hàng",
+      "Giảm thời gian kiểm tra mã"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Muốn đạt năng suất cao cần lập kế hoạch cấu trúc và thiết kế mã rõ ràng để giảm thời gian sửa sai khi lập trình.",
+      "wrong": "Gõ nhanh, chỉ tập trung yêu cầu hoặc giảm kiểm tra mã không phải cách bền vững để đạt chất lượng và năng suất.",
+      "wrongOptions": [
+        "",
+        "Tăng tốc độ đánh máy không giải quyết vấn đề thiết kế và tổ chức mã, nên không đảm bảo năng suất thực.",
+        "Chỉ tập trung yêu cầu khách hàng chưa đủ để tạo mã nhanh và đúng cấu trúc.",
+        "Giảm kiểm tra mã có thể làm tăng lỗi, khiến mất thời gian sửa về sau."
+      ]
+    }
+  },
+  {
+    "id": 34,
+    "question": "Kiểm tra thuộc tính có cần xác định điều gì?",
+    "options": [
+      "Sự cần thiết của thuộc tính",
+      "Thuộc tính có t hể là static hay không",
+      "Thuộc tính có nên là final hay không",
+      "Tất cả các ý trên"
+    ],
+    "answer": 3,
+    "explanation": {
+      "correct": "Kiểm tra thuộc tính cần xác định đồng thời sự cần thiết, static và final để thuộc tính phù hợp với thiết kế lớp.",
+      "wrong": "Từng lựa chọn a, b, c chỉ đúng một phần, nên không đầy đủ bằng lựa chọn tất cả các ý trên.",
+      "wrongOptions": [
+        "Sự cần thiết của thuộc tính là một phần cần xem xét, nhưng chưa đủ.",
+        "Khả năng static là một phần cần xem xét, nhưng không phải toàn bộ.",
+        "Khả năng final là một phần cần xem xét, nhưng chưa bao quát hết kiểm tra thuộc tính.",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 35,
+    "question": "Tại sao cần ghi chú lại các mốc thời gian trong quá trình hiện thực mã chương trình?",
+    "options": [
+      "Để theo dõi tiến độ và quản lý thời gian hiệu quả",
+      "Để lưu trữ dữ liệu người dùng",
+      "Để phân tích thị trường",
+      "Để giảm chi phí phát triển"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Ghi chú mốc thời gian giúp theo dõi tiến độ và quản lý thời gian hiện thực hiệu quả hơn.",
+      "wrong": "Lưu dữ liệu người dùng, phân tích thị trường hay giảm chi phí không phải mục đích trực tiếp của việc ghi mốc thời gian khi code.",
+      "wrongOptions": [
+        "",
+        "Lưu trữ dữ liệu người dùng không liên quan đến việc ghi mốc thời gian hiện thực mã.",
+        "Phân tích thị trường là hoạt động kinh doanh, không phải mục tiêu theo dõi tiến độ coding.",
+        "Giảm chi phí có thể là hệ quả gián tiếp, nhưng không phải lý do trực tiếp của việc ghi mốc thời gian."
+      ]
+    }
+  },
+  {
+    "id": 36,
+    "question": "Việc chuẩn bị để hiện thực bao gồm gì?",
+    "options": [
+      "Xác định các thiết kế chi tiết phải hiện thực",
+      "Mã hóa từ một thiết kế được mô tả bằng văn bản",
+      "Đo thời gian phân loại theo các bược",
+      "Tất cả các ý trên"
+    ],
+    "answer": 3,
+    "explanation": {
+      "correct": "Chuẩn bị hiện thực gồm xác định thiết kế cần làm, mã hóa từ mô tả và đo thời gian theo bước.",
+      "wrong": "Các lựa chọn a, b, c đều là một phần của chuẩn bị hiện thực, nên chọn tất cả các ý trên là đầy đủ nhất.",
+      "wrongOptions": [
+        "Xác định thiết kế chi tiết là một phần chuẩn bị, nhưng chưa đủ.",
+        "Mã hóa từ thiết kế mô tả bằng văn bản là một phần, nhưng chưa bao quát toàn bộ chuẩn bị.",
+        "Đo thời gian theo bước là một phần quản lý quá trình hiện thực, nhưng không phải toàn bộ.",
+        ""
+      ]
+    }
+  },
+  {
+    "id": 37,
+    "question": "Mục đích của việc biên dịch mã lệnh là gì?",
+    "options": [
+      "Kiểm tra và sửa chữa các lỗi cú pháp",
+      "Thiết kế giao diện người dùng",
+      "Viết tài liệu hướng dẫn",
+      "Tạo lập báo cáo phân tích"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Biên dịch giúp phát hiện các lỗi cú pháp để lập trình viên sửa trước khi chương trình chạy đúng.",
+      "wrong": "Thiết kế UI, viết tài liệu và báo cáo phân tích không phải mục tiêu của thao tác biên dịch mã lệnh.",
+      "wrongOptions": [
+        "",
+        "Thiết kế giao diện người dùng là hoạt động thiết kế, không phải mục đích của biên dịch.",
+        "Viết tài liệu hướng dẫn không liên quan trực tiếp đến quá trình compiler kiểm tra mã.",
+        "Tạo báo cáo phân tích không phải chức năng của việc biên dịch mã lệnh."
+      ]
+    }
+  },
+  {
+    "id": 38,
+    "question": "Mục tiêu của kiểm thử phần mềm là gì?",
+    "options": [
+      "Để chỉ ra rằng chương trình thực thiện đúng như mong đợi và tìm ra lỗi",
+      "Để giảm chi phí phát triển",
+      "Để tăng tốc độ lập trình",
+      "Để làm hài lòng khách hàng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Kiểm thử phần mềm nhằm chứng minh chương trình hoạt động như mong đợi và phát hiện lỗi còn tồn tại.",
+      "wrong": "Giảm chi phí, tăng tốc lập trình hoặc làm hài lòng khách hàng có thể là lợi ích gián tiếp, không phải mục tiêu kiểm thử cốt lõi.",
+      "wrongOptions": [
+        "",
+        "Giảm chi phí có thể là lợi ích gián tiếp của kiểm thử tốt, không phải mục tiêu chính.",
+        "Kiểm thử không nhằm tăng tốc lập trình; nó nhằm xác nhận hành vi và tìm lỗi.",
+        "Làm hài lòng khách hàng là mục tiêu rộng, không mô tả trực tiếp mục tiêu kỹ thuật của kiểm thử."
+      ]
+    }
+  },
+  {
+    "id": 39,
+    "question": "Kiểm thử đơn vị (unit testing) tập trung vào điều gì?",
+    "options": [
+      "Kiểm thử chức năng của các đối tượng hay các phương thức",
+      "Kiểm thử giao diện người dùng",
+      "Kiểm thử hiệu suất hệ thống",
+      "Kiểm thử tính bảo mật"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Unit testing tập trung kiểm thử các đơn vị nhỏ như đối tượng hoặc phương thức để xác nhận từng phần hoạt động đúng.",
+      "wrong": "UI, hiệu suất và bảo mật thuộc các loại kiểm thử khác, không phải trọng tâm của kiểm thử đơn vị.",
+      "wrongOptions": [
+        "",
+        "Kiểm thử giao diện người dùng kiểm tra UI, không phải đơn vị nhỏ như phương thức/đối tượng.",
+        "Kiểm thử hiệu suất hệ thống thuộc performance testing, không phải unit testing.",
+        "Kiểm thử bảo mật thuộc security testing, không phải trọng tâm của unit testing."
+      ]
+    }
+  },
+  {
+    "id": 40,
+    "question": "Kiểm thử component (component testing) tập trung vào điều gì?",
+    "options": [
+      "Kiểm thử giao diện component",
+      "Kiểm thử chức năng của các phương thức",
+      "Kiểm thử tính bảo mật",
+      "Kiểm thử giao diện người dùng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Component testing tập trung vào giao diện của component và cách component tương tác qua giao diện đó.",
+      "wrong": "Kiểm thử phương thức là unit testing; bảo mật và UI không phải trọng tâm được hỏi của component testing.",
+      "wrongOptions": [
+        "",
+        "Kiểm thử chức năng phương thức là trọng tâm của unit testing, không phải component testing theo câu hỏi.",
+        "Kiểm thử bảo mật là một loại kiểm thử riêng, không phải trọng tâm của component testing ở đây.",
+        "Kiểm thử giao diện người dùng tập trung vào UI, không phải giao diện giữa các component."
+      ]
+    }
+  },
+  {
+    "id": 41,
+    "question": "Kiểm thử hệ thống (system testing) tập trung vào điều gì?",
+    "options": [
+      "Kiểm thử tương tác giữa các component",
+      "Kiểm thử giao diện người dùng",
+      "Kiểm thử tính bảo mật",
+      "Kiểm thử hiệu suất hệ thống"
+    ],
+    "answer": 1,
+    "explanation": {
+      "correct": "Theo đáp án trong tài liệu, kiểm thử hệ thống tập trung vào giao diện người dùng trong ngữ cảnh câu hỏi này.",
+      "wrong": "Các lựa chọn còn lại nói về tương tác component, bảo mật hoặc hiệu suất; chúng thuộc phạm vi kiểm thử khác hoặc khía cạnh riêng, không phải đáp án được đánh dấu.",
+      "wrongOptions": [
+        "Kiểm thử tương tác giữa component thường thuộc tích hợp/component interaction, không phải đáp án tài liệu đánh dấu cho câu này.",
+        "",
+        "Kiểm thử bảo mật là một hướng kiểm thử riêng, không phải trọng tâm được hỏi.",
+        "Kiểm thử hiệu suất hệ thống là performance testing, không phải đáp án trong tài liệu cho câu này."
+      ]
+    }
+  },
+  {
+    "id": 42,
+    "question": "Kiểm thử tự động nên sử dụng gì để hỗ trợ kiểm thử đơn vị?",
+    "options": [
+      "Framwork kiểm thử tự động (như JUnit)",
+      "Các công cụ kiểm thử thủ công",
+      "Phần mềm thiết kế giao diện",
+      "Các chương trình bảo mật"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Kiểm thử tự động cho unit testing thường dùng framework như JUnit để viết và chạy test lặp lại tự động.",
+      "wrong": "Công cụ thủ công, phần mềm thiết kế giao diện và chương trình bảo mật không phải framework hỗ trợ unit test tự động.",
+      "wrongOptions": [
+        "",
+        "Công cụ thủ công không đáp ứng mục tiêu tự động hóa kiểm thử đơn vị.",
+        "Phần mềm thiết kế giao diện không dùng để viết/chạy unit test tự động.",
+        "Chương trình bảo mật không phải framework hỗ trợ kiểm thử đơn vị như JUnit."
+      ]
+    }
+  },
+  {
+    "id": 43,
+    "question": "Mục tiêu của kiểm thử giao diện là gì?",
+    "options": [
+      "Tìm ra lỗi gây ra bởi các lỗi giao diện hoặc giả định sai về các giao diện",
+      "Kiểm thử chức năng của các phương thức",
+      "Kiểm thử hiệu suất hệ thống",
+      "Kiểm thử tính bảo mật"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Kiểm thử giao diện nhằm tìm lỗi do giao diện hoặc do giả định sai giữa các thành phần khi giao tiếp với nhau.",
+      "wrong": "Kiểm thử phương thức, hiệu suất và bảo mật là mục tiêu của các loại kiểm thử khác.",
+      "wrongOptions": [
+        "",
+        "Kiểm thử chức năng phương thức là unit testing, không phải kiểm thử giao diện giữa các thành phần.",
+        "Kiểm thử hiệu suất hệ thống tập trung tốc độ/tải, không phải lỗi giao diện.",
+        "Kiểm thử bảo mật tập trung lỗ hổng bảo mật, không phải lỗi giao diện hoặc giả định sai về giao diện."
+      ]
+    }
+  },
+  {
+    "id": 44,
+    "question": "Một loại giao diện trong kiểm thử giao diện là gì?",
+    "options": [
+      "Giao diện có tham số",
+      "Giao diện người dùng",
+      "Giao diện hệ thống",
+      "Giao diện bảo mật"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Giao diện có tham số là một loại giao diện cần kiểm thử vì dữ liệu truyền qua tham số có thể gây lỗi tương tác.",
+      "wrong": "Giao diện người dùng, hệ thống hoặc bảo mật không phải loại giao diện được đáp án tài liệu nhấn mạnh trong câu này.",
+      "wrongOptions": [
+        "",
+        "Giao diện người dùng là UI; câu hỏi về loại giao diện trong interface testing theo tài liệu không chọn UI.",
+        "Giao diện hệ thống là cách gọi quá rộng, không phải loại cụ thể được đáp án nêu.",
+        "Giao diện bảo mật không phải loại giao diện chuẩn được nêu trong câu hỏi."
+      ]
+    }
+  },
+  {
+    "id": 45,
+    "question": "Kiểm thử phát triển là trách nhiệm của ai?",
+    "options": [
+      "Đội ngũ phát triển phần mềm",
+      "Người dùng cuối",
+      "Nhóm marketing",
+      "Nhóm hỗ trợ khách hàng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Kiểm thử phát triển là trách nhiệm của đội ngũ phát triển vì nó diễn ra trong quá trình xây dựng phần mềm.",
+      "wrong": "Người dùng cuối, marketing và hỗ trợ khách hàng không trực tiếp chịu trách nhiệm chính cho kiểm thử phát triển.",
+      "wrongOptions": [
+        "",
+        "Người dùng cuối thường tham gia kiểm thử người dùng/chấp nhận, không chịu trách nhiệm chính cho kiểm thử phát triển.",
+        "Nhóm marketing không trực tiếp kiểm thử kỹ thuật trong giai đoạn phát triển.",
+        "Nhóm hỗ trợ khách hàng xử lý hỗ trợ sau/during sử dụng, không phải đội chịu trách nhiệm kiểm thử phát triển."
+      ]
+    }
+  },
+  {
+    "id": 46,
+    "question": "Kiểm thử phát hành là gì?",
+    "options": [
+      "Kiểm thử hệ thống trước khi phát hành cho khách hàng",
+      "Kiểm thử hệ thống sau khi phát hành cho khách hàng",
+      "Kiểm thử hệ thống trong giai đoạn phát triển",
+      "Kiểm thử hệ thống trong giai đoạn bảo trì"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Kiểm thử phát hành là kiểm thử toàn hệ thống trước khi giao/phát hành cho khách hàng.",
+      "wrong": "Kiểm thử sau phát hành, trong phát triển hoặc trong bảo trì là các thời điểm khác, không đúng nghĩa release testing.",
+      "wrongOptions": [
+        "",
+        "Kiểm thử sau phát hành không phải release testing trước khi giao cho khách hàng.",
+        "Kiểm thử trong giai đoạn phát triển là development testing, không phải kiểm thử phát hành.",
+        "Kiểm thử trong bảo trì diễn ra sau khi sản phẩm đã vận hành, không phải trước phát hành."
+      ]
+    }
+  },
+  {
+    "id": 47,
+    "question": "Phương pháp kiểm thử hộp đen tập trung vào điều gì?",
+    "options": [
+      "Kiểm thử chức năng của hệ thống mà không cần biết cấu trúc bên trong",
+      "Kiểm thử hiệu xuất bên trong",
+      "Kiểm thử tính bảo mật",
+      "Kiểm thử giao diện người dùng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Kiểm thử hộp đen kiểm tra chức năng từ bên ngoài mà không cần biết cấu trúc bên trong hệ thống.",
+      "wrong": "Hiệu suất bên trong, bảo mật hoặc UI không mô tả đúng đặc trưng chính của black-box testing.",
+      "wrongOptions": [
+        "",
+        "Kiểm thử hiệu suất bên trong không phải đặc trưng của hộp đen vì hộp đen không cần biết cấu trúc bên trong.",
+        "Kiểm thử bảo mật là mục tiêu riêng, không định nghĩa black-box testing.",
+        "Kiểm thử giao diện người dùng chỉ là một phạm vi kiểm thử, không phải bản chất của hộp đen."
+      ]
+    }
+  },
+  {
+    "id": 48,
+    "question": "Phương pháp kiểm thử hộp trắng tập trung vào điều gì?",
+    "options": [
+      "Kiểm thử cấu trúc bên trong của hệ thống",
+      "Kiểm thử hiệu xuất hệ thống",
+      "Kiểm thử tính bảo mật",
+      "Kiểm thử giao diện người dùng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Kiểm thử hộp trắng tập trung vào cấu trúc bên trong, luồng điều khiển và logic nội bộ của hệ thống.",
+      "wrong": "Hiệu suất, bảo mật và UI là các hướng kiểm thử khác, không phải đặc trưng chính của white-box testing.",
+      "wrongOptions": [
+        "",
+        "Kiểm thử hiệu suất hệ thống tập trung tốc độ/tải, không nhất thiết xem cấu trúc nội bộ.",
+        "Kiểm thử bảo mật tập trung lỗ hổng, không phải đặc trưng chính của hộp trắng.",
+        "Kiểm thử giao diện người dùng nhìn từ phía người dùng, không tập trung vào mã/logic bên trong."
+      ]
+    }
+  },
+  {
+    "id": 49,
+    "question": "Phương pháp kiểm thử hộp xám là gì?",
+    "options": [
+      "Kết hợp giữa kiểm thử hộp đen và kiểm thử hộp trắng",
+      "Kiểm thử hiệu xuất hệ thống",
+      "Kiểm thử tính bảo mật",
+      "Kiểm thử giao diện người dùng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Kiểm thử hộp xám kết hợp hiểu biết bên trong của hộp trắng với cách kiểm thử chức năng từ bên ngoài của hộp đen.",
+      "wrong": "Hiệu suất, bảo mật và UI không diễn tả bản chất kết hợp của gray-box testing.",
+      "wrongOptions": [
+        "",
+        "Kiểm thử hiệu suất hệ thống không thể hiện sự kết hợp hộp đen và hộp trắng.",
+        "Kiểm thử bảo mật là mục tiêu kiểm thử riêng, không định nghĩa hộp xám.",
+        "Kiểm thử giao diện người dùng chỉ kiểm tra UI, không nói đến mức hiểu biết một phần về cấu trúc bên trong."
+      ]
+    }
+  },
+  {
+    "id": 50,
+    "question": "Mục tiêu của kiểm thử validation là gì?",
+    "options": [
+      "Để chỉ ra rằng phần mềm thỏa mãn các yêu cầu đưa ra",
+      "Để tìm ra các lỗi của phần mềm",
+      "Để giảm chi phí phát triển",
+      "Để tăng tốc độ lập trình"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Validation testing nhằm chỉ ra phần mềm thỏa mãn yêu cầu đã đưa ra và phù hợp với nhu cầu cần kiểm chứng.",
+      "wrong": "Tìm lỗi là mục tiêu defect testing; giảm chi phí hoặc tăng tốc lập trình không phải mục tiêu của validation.",
+      "wrongOptions": [
+        "",
+        "Tìm lỗi là mục tiêu của defect testing, còn validation tập trung xác nhận phần mềm thỏa mãn yêu cầu.",
+        "Giảm chi phí không phải mục tiêu kiểm thử validation.",
+        "Tăng tốc lập trình không phải mục tiêu kiểm thử validation."
+      ]
+    }
+  },
+  {
+    "id": 51,
+    "question": "Mục tiêu của kiểm thử defect là gì?",
+    "options": [
+      "Để tìm ra các tình huống mà phần mềm không hoạt động đúng như mong đợi",
+      "Để chỉ ra rằng phần mềm thỏa mãn các yêu cầu đưa ra",
+      "Để giảm chi phí phát triển",
+      "Để làm hài lòng khách hàng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Defect testing nhằm tìm các tình huống khiến phần mềm hoạt động không đúng như mong đợi.",
+      "wrong": "Chứng minh thỏa mãn yêu cầu là validation; giảm chi phí hoặc làm hài lòng khách hàng không phải mục tiêu trực tiếp của defect testing.",
+      "wrongOptions": [
+        "",
+        "Chỉ ra phần mềm thỏa mãn yêu cầu là validation testing, không phải defect testing.",
+        "Giảm chi phí không phải mục tiêu trực tiếp của kiểm thử defect.",
+        "Làm hài lòng khách hàng là mục tiêu rộng, không phải định nghĩa của defect testing."
+      ]
+    }
+  },
+  {
+    "id": 52,
+    "question": "Tại sao cần kiểm tra kết quả của việc kiểm thử?",
+    "options": [
+      "Để tìm ra lỗi và các bất thường",
+      "Để lưu trữ dữ liệu người dùng",
+      "Để phân tích thị trường",
+      "Để tăng tốc độ phát triển phần mềm"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Cần kiểm tra kết quả kiểm thử để phát hiện lỗi, bất thường và xác định vấn đề cần sửa.",
+      "wrong": "Lưu dữ liệu người dùng, phân tích thị trường hoặc tăng tốc phát triển không phải mục đích của việc xem xét kết quả test.",
+      "wrongOptions": [
+        "",
+        "Lưu trữ dữ liệu người dùng không liên quan đến phân tích kết quả kiểm thử.",
+        "Phân tích thị trường là hoạt động kinh doanh, không phải mục tiêu của kiểm tra kết quả test.",
+        "Tăng tốc phát triển không phải mục tiêu trực tiếp khi xem xét kết quả kiểm thử."
+      ]
+    }
+  },
+  {
+    "id": 53,
+    "question": "Kiểm thử người dùng tập trung vào điều gì?",
+    "options": [
+      "Kiểm thử phần mềm bởi người dùng cuối",
+      "Kiểm thử tính bảo mật",
+      "Kiểm thử hiệu suất hệ thống",
+      "Kiểm thử giao diện người dùng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Kiểm thử người dùng là việc để người dùng cuối kiểm thử phần mềm trong bối cảnh sử dụng thực tế.",
+      "wrong": "Bảo mật, hiệu suất và UI chỉ là các khía cạnh kiểm thử riêng, không phải định nghĩa chung của user testing.",
+      "wrongOptions": [
+        "",
+        "Kiểm thử bảo mật là security testing, không phải user testing.",
+        "Kiểm thử hiệu suất là performance testing, không phải user testing.",
+        "Kiểm thử giao diện người dùng có thể do người dùng tham gia, nhưng user testing rộng hơn: người dùng cuối kiểm thử phần mềm."
+      ]
+    }
+  },
+  {
+    "id": 54,
+    "question": "Cải tiến quy trình phần mềm bao gồm gì?",
+    "options": [
+      "Cải tiến các phương pháp phát triền và kiểm thử phần mềm",
+      "Tăng tốc độ lập trình",
+      "Giảm chi phí phát triển",
+      "Tập trung vào giao diện người dùng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Cải tiến quy trình phần mềm bao gồm cải tiến phương pháp phát triển và kiểm thử để nâng chất lượng quy trình.",
+      "wrong": "Tăng tốc lập trình, giảm chi phí hoặc tập trung UI chỉ là mục tiêu/phạm vi hẹp, không bao quát cải tiến quy trình.",
+      "wrongOptions": [
+        "",
+        "Tăng tốc lập trình là mục tiêu hẹp, không bao quát cải tiến phương pháp phát triển và kiểm thử.",
+        "Giảm chi phí có thể là kết quả mong muốn, nhưng không mô tả nội dung cải tiến quy trình.",
+        "Tập trung giao diện người dùng chỉ là một mảng, không phải toàn bộ cải tiến quy trình phần mềm."
+      ]
+    }
+  },
+  {
+    "id": 55,
+    "question": "Bảo trì phần mềm bao gồm gì?",
+    "options": [
+      "Sửa lỗi và nâng cấp phần mềm sau khi phát hành",
+      "Thiết kế giao diện người dùng",
+      "Viết tài liệu hướng dẫn",
+      "Tạo lập báo cáo phân tích"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Bảo trì phần mềm là sửa lỗi, điều chỉnh và nâng cấp phần mềm sau khi đã phát hành.",
+      "wrong": "Thiết kế UI, viết tài liệu và báo cáo phân tích không phải nội dung chính của bảo trì phần mềm.",
+      "wrongOptions": [
+        "",
+        "Thiết kế giao diện người dùng thuộc thiết kế UI, không phải bảo trì sau phát hành.",
+        "Viết tài liệu hướng dẫn không phải nội dung chính của bảo trì phần mềm.",
+        "Tạo báo cáo phân tích không phải hoạt động cốt lõi của bảo trì phần mềm."
+      ]
+    }
+  },
+  {
+    "id": 56,
+    "question": "Mục đích của việc kiểm thử bản release là gì?",
+    "options": [
+      "Để đảm bảo phần mềm hoạt động đúng như mong đợi trước khi phát hành",
+      "Để giảm chi phí phát triển",
+      "Để tăng tốc độ lập trình",
+      "Để làm hài lòng khách hàng"
+    ],
+    "answer": 0,
+    "explanation": {
+      "correct": "Kiểm thử bản release nhằm đảm bảo phần mềm hoạt động đúng như mong đợi trước khi phát hành.",
+      "wrong": "Giảm chi phí, tăng tốc lập trình hoặc làm hài lòng khách hàng không phải mục đích kiểm thử release trực tiếp.",
+      "wrongOptions": [
+        "",
+        "Giảm chi phí phát triển có thể là lợi ích gián tiếp, không phải mục đích trực tiếp của release testing.",
+        "Tăng tốc lập trình không liên quan đến việc xác nhận bản release trước phát hành.",
+        "Làm hài lòng khách hàng là mục tiêu rộng, không thay thế mục đích đảm bảo phần mềm hoạt động đúng trước phát hành."
+      ]
+    }
+  }
+];
+
+const letters = ['a', 'b', 'c', 'd'];
+const STORAGE_KEY = 'cnpm_quiz_progress_v2';
+
+let state = {
+  order: questions.map((_, index) => index),
+  current: 0,
+  answers: {},
+  optionOrders: {},
+  wrongOnly: false
+};
+
+const els = {
+  scoreText: document.getElementById('scoreText'),
+  progressText: document.getElementById('progressText'),
+  progressBar: document.getElementById('progressBar'),
+  questionGrid: document.getElementById('questionGrid'),
+  counter: document.getElementById('counter'),
+  statusPill: document.getElementById('statusPill'),
+  questionText: document.getElementById('questionText'),
+  options: document.getElementById('options'),
+  feedback: document.getElementById('feedback'),
+  explanation: document.getElementById('explanation'),
+  prevBtn: document.getElementById('prevBtn'),
+  nextBtn: document.getElementById('nextBtn'),
+  shuffleBtn: document.getElementById('shuffleBtn'),
+  wrongOnlyBtn: document.getElementById('wrongOnlyBtn'),
+  showAnswerBtn: document.getElementById('showAnswerBtn'),
+  resetBtn: document.getElementById('resetBtn')
+};
+
+
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+function isValidOptionOrder(order, question) {
+  if (!Array.isArray(order) || order.length !== question.options.length) return false;
+  const sorted = [...order].sort((a, b) => a - b);
+  return sorted.every((value, index) => value === index);
+}
+
+function getOptionOrder(question) {
+  const key = String(question.id);
+  if (!isValidOptionOrder(state.optionOrders[key], question)) {
+    state.optionOrders[key] = shuffleArray(question.options.map((_, index) => index));
+  }
+  return state.optionOrders[key];
+}
+
+function ensureAllOptionOrders() {
+  questions.forEach((question) => getOptionOrder(question));
+}
+
+function reshuffleAllOptions() {
+  state.optionOrders = {};
+  ensureAllOptionOrders();
+}
+
+function getOptionLabelText(question, optionIndex) {
+  const displayIndex = getOptionOrder(question).indexOf(optionIndex);
+  const letter = letters[displayIndex] || '?';
+  return `${letter}. ${question.options[optionIndex]}`;
+}
+
+function loadState() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (!saved) return;
+  try {
+    const parsed = JSON.parse(saved);
+    state.answers = parsed.answers || {};
+    state.optionOrders = parsed.optionOrders && typeof parsed.optionOrders === 'object' ? parsed.optionOrders : {};
+    if (Array.isArray(parsed.order) && parsed.order.length === questions.length) {
+      state.order = parsed.order;
+    }
+    state.current = Number.isInteger(parsed.current) ? parsed.current : 0;
+  } catch (error) {
+    localStorage.removeItem(STORAGE_KEY);
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    order: state.order,
+    current: state.current,
+    answers: state.answers,
+    optionOrders: state.optionOrders
+  }));
+}
+
+function activeOrder() {
+  if (!state.wrongOnly) return state.order;
+  const wrong = state.order.filter((questionIndex) => {
+    const question = questions[questionIndex];
+    const selected = state.answers[question.id];
+    return selected !== undefined && selected !== question.answer;
+  });
+  return wrong.length ? wrong : state.order;
+}
+
+function currentQuestionIndex() {
+  const order = activeOrder();
+  if (state.current >= order.length) state.current = order.length - 1;
+  if (state.current < 0) state.current = 0;
+  return order[state.current];
+}
+
+function getStats() {
+  const answered = questions.filter((question) => state.answers[question.id] !== undefined);
+  const correct = answered.filter((question) => state.answers[question.id] === question.answer);
+  return { answered: answered.length, correct: correct.length, total: questions.length };
+}
+
+function renderGrid() {
+  const currentIndex = currentQuestionIndex();
+  els.questionGrid.innerHTML = '';
+
+  state.order.forEach((questionIndex, displayIndex) => {
+    const question = questions[questionIndex];
+    const selected = state.answers[question.id];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = question.id;
+    btn.title = `Đi đến câu ${question.id}`;
+
+    if (questionIndex === currentIndex) btn.classList.add('current');
+    if (selected !== undefined) {
+      btn.classList.add(selected === question.answer ? 'correct' : 'wrong');
+    }
+
+    btn.addEventListener('click', () => {
+      state.current = activeOrder().indexOf(questionIndex);
+      if (state.current === -1) state.current = displayIndex;
+      saveState();
+      render();
+    });
+
+    els.questionGrid.appendChild(btn);
+  });
+}
+
+function renderStats() {
+  const stats = getStats();
+  const percent = Math.round((stats.answered / stats.total) * 100);
+  els.scoreText.textContent = `${stats.correct}/${stats.answered}`;
+  els.progressText.textContent = `${percent}%`;
+  els.progressBar.style.width = `${percent}%`;
+}
+
+function renderQuestion() {
+  const order = activeOrder();
+  const questionIndex = currentQuestionIndex();
+  const question = questions[questionIndex];
+  const selected = state.answers[question.id];
+
+  els.counter.textContent = `Câu ${state.current + 1}/${order.length}`;
+  els.questionText.textContent = `Câu ${question.id}: ${question.question}`;
+  els.options.innerHTML = '';
+
+  const optionOrder = getOptionOrder(question);
+
+  optionOrder.forEach((optionIndex, displayIndex) => {
+    const option = question.options[optionIndex];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'option';
+    button.innerHTML = `<span class="letter">${letters[displayIndex].toUpperCase()}</span><span>${escapeHtml(option)}</span>`;
+
+    if (selected !== undefined) {
+      if (optionIndex === question.answer) button.classList.add('correct');
+      if (optionIndex === selected && selected !== question.answer) button.classList.add('wrong');
+      if (optionIndex !== question.answer && optionIndex !== selected) button.classList.add('dim');
+    }
+
+    button.addEventListener('click', () => chooseAnswer(question, optionIndex));
+    els.options.appendChild(button);
+  });
+
+  renderFeedback(question, selected);
+  els.prevBtn.disabled = state.current === 0;
+  els.nextBtn.disabled = state.current === order.length - 1;
+}
+
+function renderFeedback(question, selected) {
+  els.statusPill.className = 'pill neutral';
+  els.feedback.className = 'feedback';
+  els.explanation.innerHTML = '';
+  els.explanation.className = 'explanation hidden';
+
+  if (selected === undefined) {
+    els.statusPill.textContent = 'Chưa trả lời';
+    els.feedback.textContent = 'Chọn một đáp án để kiểm tra.';
+    els.feedback.classList.add('neutral');
+    return;
+  }
+
+  const correctText = getOptionLabelText(question, question.answer);
+  if (selected === question.answer) {
+    els.statusPill.textContent = 'Đúng';
+    els.statusPill.classList.add('correct');
+    els.feedback.textContent = `Chính xác. Đáp án: ${correctText}`;
+    els.feedback.classList.add('correct');
+  } else {
+    els.statusPill.textContent = 'Sai';
+    els.statusPill.classList.add('wrong');
+    els.feedback.textContent = `Sai. Đáp án đúng: ${correctText}`;
+    els.feedback.classList.add('wrong');
+  }
+
+  renderExplanation(question, selected);
+}
+
+function getWrongExplanation(question, optionIndex) {
+  if (
+    question.explanation &&
+    Array.isArray(question.explanation.wrongOptions) &&
+    question.explanation.wrongOptions[optionIndex]
+  ) {
+    return question.explanation.wrongOptions[optionIndex];
+  }
+  return question.explanation.wrong || 'Đáp án này không phù hợp với nội dung câu hỏi.';
+}
+
+function renderExplanation(question, selected) {
+  const selectedText = getOptionLabelText(question, selected);
+  const isCorrect = selected === question.answer;
+  const blockClass = isCorrect ? 'correct-explain' : 'wrong-explain selected-wrong-explain';
+  const title = isCorrect ? 'Vì sao đáp án bạn chọn đúng?' : 'Vì sao đáp án bạn chọn sai?';
+  const detail = isCorrect ? question.explanation.correct : getWrongExplanation(question, selected);
+
+  els.explanation.classList.remove('hidden');
+  els.explanation.innerHTML = `
+    <h3>Giải thích</h3>
+    <div class="explain-block ${blockClass}">
+      <strong>${escapeHtml(title)}: ${escapeHtml(selectedText)}</strong>
+      <p>${escapeHtml(detail)}</p>
+    </div>
+  `;
+}
+
+function chooseAnswer(question, optionIndex) {
+  state.answers[question.id] = optionIndex;
+  saveState();
+  render();
+}
+
+function render() {
+  renderStats();
+  renderGrid();
+  renderQuestion();
+}
+
+function shuffleQuestions() {
+  shuffleArray(state.order);
+  reshuffleAllOptions();
+  state.current = 0;
+  saveState();
+  render();
+}
+
+function showAnswer() {
+  const question = questions[currentQuestionIndex()];
+  state.answers[question.id] = question.answer;
+  saveState();
+  render();
+}
+
+function resetQuiz() {
+  const ok = confirm('Xóa toàn bộ kết quả và làm lại từ đầu?');
+  if (!ok) return;
+  state.answers = {};
+  state.current = 0;
+  state.wrongOnly = false;
+  reshuffleAllOptions();
+  els.wrongOnlyBtn.textContent = 'Ôn câu sai';
+  saveState();
+  render();
+}
+
+function toggleWrongOnly() {
+  state.wrongOnly = !state.wrongOnly;
+  state.current = 0;
+  els.wrongOnlyBtn.textContent = state.wrongOnly ? 'Thoát ôn câu sai' : 'Ôn câu sai';
+  render();
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
+els.prevBtn.addEventListener('click', () => {
+  state.current--;
+  saveState();
+  render();
+});
+
+els.nextBtn.addEventListener('click', () => {
+  state.current++;
+  saveState();
+  render();
+});
+
+els.shuffleBtn.addEventListener('click', shuffleQuestions);
+els.showAnswerBtn.addEventListener('click', showAnswer);
+els.resetBtn.addEventListener('click', resetQuiz);
+els.wrongOnlyBtn.addEventListener('click', toggleWrongOnly);
+
+document.addEventListener('keydown', (event) => {
+  const key = event.key.toLowerCase();
+  const question = questions[currentQuestionIndex()];
+  const optionOrder = getOptionOrder(question);
+
+  if (['1', '2', '3', '4'].includes(key)) {
+    const optionIndex = optionOrder[Number(key) - 1];
+    if (optionIndex !== undefined) chooseAnswer(question, optionIndex);
+  }
+
+  if (letters.includes(key)) {
+    const optionIndex = optionOrder[letters.indexOf(key)];
+    if (optionIndex !== undefined) chooseAnswer(question, optionIndex);
+  }
+
+  if (key === 'arrowleft' && !els.prevBtn.disabled) els.prevBtn.click();
+  if (key === 'arrowright' && !els.nextBtn.disabled) els.nextBtn.click();
+});
+
+loadState();
+ensureAllOptionOrders();
+saveState();
+render();
+
+  </script>
+</body>
+</html>
